@@ -261,7 +261,10 @@ export default function ServicesPage() {
                     {p.bestFor.map((item) => <li key={item} className="flex gap-2 text-[13px] leading-5 text-slate-500"><span className="text-gold-500">◆</span>{item}</li>)}
                   </ul>
                 </div>
-                <Button href="/dat-lich" variant={p.featured ? "primary" : "secondary"} className="mt-7 w-full">{p.cta}</Button>
+                <p className="mt-4 text-[10.5px] leading-4 text-slate-400">
+                  Để đảm bảo tính độc quyền và sự riêng tư cho các mentor, chúng tôi chỉ cung cấp thông tin liên hệ của mentor trực tiếp cho học viên đã đăng ký.
+                </p>
+                <Button href="/dat-lich" variant={p.featured ? "primary" : "secondary"} className="mt-4 w-full">{p.cta}</Button>
               </article>
             ))}
           </div>

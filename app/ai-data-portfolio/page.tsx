@@ -120,7 +120,7 @@ const sampleProjects = [
 ];
 
 const outputs = [
-  "1 project cá nhân hoàn chỉnh",
+  "3 project cá nhân hoàn chỉnh",
   "1 GitHub/Notion/portfolio page",
   "Mô tả project bằng tiếng Anh hoặc tiếng Pháp",
   "Bullet points sẵn sàng đưa vào CV du học hoặc CV xin việc",
@@ -169,6 +169,9 @@ export default function PortfolioPage() {
                 Nhận roadmap AI/Data portfolio →
               </Link>
             </div>
+            <p className="mx-auto mt-5 max-w-xl text-[10.5px] leading-4 text-white/40">
+              Để đảm bảo tính độc quyền và sự riêng tư cho các mentor, chúng tôi chỉ cung cấp thông tin liên hệ của mentor trực tiếp cho học viên đã đăng ký.
+            </p>
           </div>
           <div className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-4">
             {kpis.map(([stat, label, desc]) => (

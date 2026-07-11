@@ -51,31 +51,32 @@ export default function JobSearchTrainingPage() {
               Chuẩn bị hồ sơ, chiến lược ứng tuyển và luyện phỏng vấn để tìm stage, alternance hoặc
               việc làm đầu tiên tại Pháp — không chỉ gửi CV rồi chờ đợi.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              {["Giá trị trong 1 năm", "1 Buổi Warmup 1:1", "Tài liệu mẫu", "Sửa CV/Linkedin/Motivation không giới hạn số lần", "3 Buổi Mock Interviews 1:1"].map((c) => (
-                <span key={c} className="rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white">
+            <ul className="mx-auto mt-7 grid max-w-2xl gap-2.5 text-left sm:grid-cols-2">
+              {["Giá trị trong 9 tháng", "1 Buổi Warmup 1:1", "Tài liệu mẫu", "Sửa CV/Linkedin/Motivation không giới hạn số lần", "3 Buổi Mock Interviews 1:1"].map((c) => (
+                <li key={c} className="flex items-center gap-2.5 rounded-xl bg-white/5 px-4 py-2.5 text-[14.5px] font-medium leading-6 text-white">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-500 text-[11px] font-bold text-navy-900">✓</span>
                   {c}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
             <div className="mx-auto mt-7 inline-flex flex-col items-center gap-1.5 rounded-2xl border border-gold-500/40 bg-white/5 px-6 py-4">
-              <div className="flex items-baseline gap-3">
-                <span className="font-display text-[34px] font-bold leading-none text-gold-500">210 EUR</span>
-                <span className="text-base text-white/50 line-through">250 EUR</span>
-              </div>
-              <p className="text-sm font-medium text-white/80">Giá ưu đãi cho sinh viên có thành tích tốt</p>
+              <span className="font-display text-[34px] font-bold leading-none text-gold-500">250 EUR</span>
+              <p className="max-w-xs text-sm font-medium text-white/80">Cashback 40 EUR nếu các bạn cam kết lan toả kinh nghiệm đến những người xung quanh</p>
             </div>
             <div className="mt-6 flex justify-center">
               <SessionPurchase
                 name="Training tìm việc & thực tập"
-                price="250 EUR (giảm còn 210 EUR cho sinh viên có thành tích tốt)"
-                duration="Giá trị trong 1 năm"
+                price="250 EUR (cashback 40 EUR nếu cam kết lan toả kinh nghiệm)"
+                duration="Giá trị trong 9 tháng"
                 label="Đăng kí"
                 preliminary
                 requirePayment
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-[12px] bg-white px-6 text-[15px] font-semibold text-navy-900 transition-colors hover:bg-white/90"
               />
             </div>
+            <p className="mx-auto mt-5 max-w-xl text-[10.5px] leading-4 text-white/40">
+              Để đảm bảo tính độc quyền và sự riêng tư cho các mentor, chúng tôi chỉ cung cấp thông tin liên hệ của mentor trực tiếp cho học viên đã đăng ký.
+            </p>
           </div>
         </Section>
 
@@ -144,8 +145,8 @@ export default function JobSearchTrainingPage() {
             <div className="mt-8 flex justify-center">
               <SessionPurchase
                 name="Training tìm việc & thực tập"
-                price="250 EUR (giảm còn 210 EUR cho sinh viên có thành tích tốt)"
-                duration="Giá trị trong 1 năm"
+                price="250 EUR (cashback 40 EUR nếu cam kết lan toả kinh nghiệm)"
+                duration="Giá trị trong 9 tháng"
                 label="Đăng kí"
                 preliminary
                 requirePayment

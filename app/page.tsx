@@ -65,7 +65,7 @@ const packagesPreview = [
     href: "/tieng-phap",
     featured: false,
   },
-  ...addOns.map((a) => ({ name: a.name, for: a.price, href: "/chuong-trinh", featured: false })),
+  ...addOns.map((a) => ({ name: a.name, for: a.price, href: a.href, featured: false })),
 ];
 
 const processSteps = [
@@ -141,37 +141,48 @@ export default function HomePage() {
       <main className="flex-1">
         {/* Hero */}
         <Section className="pb-10 pt-6 md:pt-10">
-          <div className="relative overflow-hidden rounded-[32px] border border-blue-100 bg-white shadow-card">
-            <div className="grid items-start gap-8 px-6 py-8 md:px-10 md:py-9 lg:grid-cols-[0.92fr_1.08fr] lg:gap-9 lg:px-10 lg:py-10">
-              <div className="max-w-[610px]">
-                <Overline>Mentor du học Pháp · Hồ sơ · Học bổng · Tech · Data · AI · Engineering · Business</Overline>
-                <h1 className="font-display text-[34px] font-semibold leading-[1.14] text-navy-800 md:text-[46px]">
-                  Du học Pháp không chỉ là nộp hồ sơ — đó là một <span className="text-blue-600">lộ trình học tập và nghề nghiệp cần được chuẩn bị đúng chiến lược.</span>
+          <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[28px] border border-[#E6ECF5] bg-white shadow-[0_8px_32px_rgba(15,35,72,.06)]">
+            <div className="grid items-center gap-10 px-6 py-10 md:px-10 md:py-12 lg:grid-cols-2 lg:gap-14 lg:px-14 lg:py-14">
+              <div>
+                <Overline>Mentor du học Pháp · Hồ sơ · Học bổng · Tech · Data · AI</Overline>
+                <h1 className="mt-4 font-display text-[32px] font-semibold leading-[1.1] text-navy-800 md:text-[44px] lg:text-[52px]">
+                  Du học Pháp không chỉ là nộp hồ sơ —{" "}
+                  <span className="text-blue-600">đó là một lộ trình cần chiến lược.</span>
                 </h1>
-                <div className="mt-6 h-0.5 w-12 bg-gold-500" />
-                <p className="mt-6 max-w-xl text-[16px] leading-8 text-slate-600">
-                  Có trụ sở tại Paris, Avenir France Scholar đồng hành cùng học sinh – sinh viên Việt
-                  Nam từ định hướng ngành, chọn trường, xây dựng hồ sơ du học, học bổng, đến luyện
-                  phỏng vấn, visa và chuẩn bị cuộc sống tại Pháp.
+                <p className="mt-6 max-w-xl text-[18px] leading-[1.7] text-slate-600">
+                  Avenir France Scholar đồng hành cùng học sinh – sinh viên Việt Nam từ định hướng
+                  ngành, chọn trường, xây dựng hồ sơ, học bổng đến Campus France, visa và chuẩn bị
+                  cuộc sống tại Pháp.
                 </p>
-                <p className="mt-4 max-w-xl text-[16px] leading-8 text-slate-600">
-                  Không chỉ dừng lại ở admission, chúng tôi còn hỗ trợ học viên xây dựng
-                  portfolio/LinkedIn, định hướng tìm thực tập, việc làm tại Pháp trong các nhóm ngành
-                  IT, AI, Data, Engineering, Finance và Business.
+                <p className="mt-4 max-w-xl text-[15px] leading-[1.7] text-slate-500">
+                  Tập trung vào các nhóm ngành IT, AI, Data, Engineering, Finance và Business — với
+                  mentor có trải nghiệm học tập và làm việc tại Pháp/châu Âu.
                 </p>
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <Button href="/dat-lich">Đặt lịch tư vấn</Button>
                   <Button href="/tu-van-ho-so" variant="secondary">Xem các gói chương trình</Button>
                 </div>
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5">
+                  {["Mentor tại Pháp", "Hồ sơ cá nhân hoá", "Học bổng & trường công", "Portfolio cho ngành Tech/Data/AI"].map((t) => (
+                    <span key={t} className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                      <span className="h-1 w-1 rounded-full bg-gold-500" />
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-4 max-w-md text-[11px] leading-4 text-slate-400">
+                  Để đảm bảo tính độc quyền và sự riêng tư cho các mentor, chúng tôi chỉ cung cấp
+                  thông tin liên hệ của mentor trực tiếp cho học viên đã đăng ký.
+                </p>
               </div>
-              <div className="overflow-hidden rounded-3xl bg-blue-50 shadow-card ring-1 ring-blue-100 lg:mt-9">
+              <div className="w-full overflow-hidden rounded-[28px] shadow-[0_12px_32px_rgba(15,35,72,.1)]">
                 <Image
-                  src="/home-hero-france.png"
+                  src="/home-hero-france-v2.png"
                   alt="Tư vấn lộ trình du học Pháp từ chọn ngành đến hồ sơ và visa"
-                  width={1536}
-                  height={1024}
+                  width={1050}
+                  height={1770}
                   priority
-                  sizes="(max-width: 1024px) 100vw, 54vw"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="h-auto w-full"
                 />
               </div>
@@ -254,15 +265,6 @@ export default function HomePage() {
                 <p className="mt-2 text-sm leading-7 text-slate-600">{a.text}</p>
               </Card>
             ))}
-            <Card className="flex flex-col justify-center bg-navy-900 text-white">
-              <p className="font-display text-lg font-semibold">Ngành khác?</p>
-              <p className="mt-2 text-sm leading-7 text-white/80">
-                Chúng tôi vẫn nhận nếu hồ sơ có thể xây dựng chiến lược rõ ràng.
-              </p>
-              <Link href="/dat-lich" className="mt-4 text-sm font-semibold text-blue-100 hover:text-white">
-                Đặt lịch để trao đổi →
-              </Link>
-            </Card>
           </div>
         </Section>
 

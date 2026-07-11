@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Button, Section, Overline, H2 } from "@/components/ui";
-import { PackageCard, AddOnCard } from "@/components/services";
+import { PackageCard } from "@/components/services";
 import { mainPackages, addOns } from "@/lib/services";
 
 export const metadata: Metadata = {
@@ -38,24 +38,42 @@ export default function ProgramsPage() {
 
         <Section>
           <div className="mx-auto max-w-2xl text-center">
-            <Overline>Các chương trình khác</Overline>
+            <Overline>Dịch vụ tư vấn riêng lẻ</Overline>
             <H2>Cần hỗ trợ một phần nhỏ?</H2>
             <p className="mt-4 leading-8 text-slate-600">
-              Bạn có thể chọn chương trình lẻ nếu chỉ cần hỗ trợ một phần cụ thể trong hồ sơ.
+              Phù hợp nếu bạn chưa cần theo trọn lộ trình 24 tháng, nhưng muốn được chuyên gia hỗ trợ
+              một phần quan trọng trong hồ sơ du học Pháp.
             </p>
           </div>
 
-          <div className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-3">
+          <div className="mx-auto mt-10 grid max-w-5xl items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {addOns.map((addon) => (
-              <AddOnCard key={addon.name} addon={addon} />
+              <Link
+                key={addon.name}
+                href={`/dich-vu-le#${addon.slug}`}
+                className="group flex h-full flex-col justify-between rounded-2xl border border-paper-200 bg-white p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover"
+              >
+                <p className="font-semibold leading-6 text-navy-800 group-hover:text-blue-600">{addon.name}</p>
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <p className="text-sm font-medium text-blue-600">{addon.price}</p>
+                  <span className="text-sm font-semibold text-blue-600 opacity-0 transition-opacity group-hover:opacity-100">→</span>
+                </div>
+              </Link>
             ))}
+            <Link
+              href="/goi-campus-france"
+              className="group flex h-full flex-col justify-between rounded-2xl border border-gold-500/40 bg-[#FFFCF5] p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover"
+            >
+              <p className="font-semibold leading-6 text-navy-800 group-hover:text-blue-600">Gói Campus France (Basic / Plus / Arrival Support)</p>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <p className="text-sm font-medium text-[#8A6D2F]">Từ 14.900.000 VNĐ</p>
+                <span className="text-sm font-semibold text-blue-600 opacity-0 transition-opacity group-hover:opacity-100">→</span>
+              </div>
+            </Link>
           </div>
 
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-slate-500">
-            Các chương trình lẻ có hiệu lực 3 tháng kể từ ngày sử dụng.
-          </p>
           <div className="mt-8 text-center">
-            <Button href="/dat-lich" variant="secondary">Đặt lịch tư vấn chương trình lẻ</Button>
+            <Button href="/dich-vu-le" variant="secondary">Xem chi tiết dịch vụ lẻ</Button>
           </div>
         </Section>
 

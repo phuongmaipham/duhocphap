@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 // Replace these two values when your booking embed and Stripe Payment Links are ready.
 const BOOKING_EMBED_URL = "https://calendly.com/phuongdata/tim-y-t-ng-portfolio";
@@ -57,6 +58,7 @@ export function SessionPurchase({
   requirePayment?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [error, setError] = useState("");
@@ -85,6 +87,10 @@ export function SessionPurchase({
     preferredTimeWeekend: [] as string[],
   });
   const [sending, setSending] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const close = () => {
     setOpen(false);
@@ -165,28 +171,29 @@ export function SessionPurchase({
         {label}
       </button>
 
-      {open && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-900/60 p-4" role="dialog" aria-modal="true" aria-label={`Đặt ${name}`}>
-          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 text-ink-900 shadow-card-hover md:p-8">
+      {mounted && open
+        ? createPortal(
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-900/65 p-3 backdrop-blur-[2px] md:p-4" role="dialog" aria-modal="true" aria-label={`Đặt ${name}`}>
+          <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[28px] border border-white/70 bg-white p-5 text-ink-900 shadow-[0_28px_90px_rgba(16,38,75,.28)] md:p-7">
             <div className="flex items-start justify-between gap-4">
               <div>
                 {!preliminary && <p className="text-xs font-bold uppercase tracking-wide text-blue-600">Bước {step} / 3</p>}
-                <h2 className="mt-2 font-display text-2xl font-semibold text-navy-800">{name}</h2>
+                <h2 className="mt-1.5 font-display text-[28px] font-semibold leading-tight text-navy-800">{name}</h2>
                 {!preliminary && <p className="mt-1 text-sm font-semibold text-blue-600">{duration} · {price}</p>}
               </div>
-              <button onClick={close} aria-label="Đóng" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xl text-navy-800">×</button>
+              <button onClick={close} aria-label="Đóng" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xl font-semibold text-navy-800 transition-colors hover:bg-blue-100">×</button>
             </div>
             {!preliminary && <div className="mt-6 flex gap-2">{[1, 2, 3].map((item) => <span key={item} className={`h-1.5 flex-1 rounded-full ${item <= step ? "bg-blue-600" : "bg-[#EAECF0]"}`} />)}</div>}
 
             {preliminary && !submitted && (
-              <div className="mt-7 space-y-6">
-                <div>
+              <div className="mt-6 space-y-6">
+                <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-4">
                   <h3 className="font-semibold text-navy-800">Form đăng ký sơ bộ</h3>
-                  <p className="mt-1 text-sm text-slate-600">Mentor sẽ xem hồ sơ này trước khi xác nhận lịch trao đổi.</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">Mentor sẽ xem hồ sơ này trước khi xác nhận lịch trao đổi.</p>
                 </div>
 
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Thông tin liên hệ</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Thông tin liên hệ</p>
                   <div className="mt-3 grid gap-4 sm:grid-cols-2">
                     <Field label="Họ tên *"><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="form-input" placeholder="Nguyễn Minh Anh" /></Field>
                     <Field label="Email *"><input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="form-input" placeholder="ban@email.com" /></Field>
@@ -196,7 +203,7 @@ export function SessionPurchase({
                 </div>
 
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Tình trạng hiện tại</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Tình trạng hiện tại</p>
                   <div className="mt-3 grid gap-4 sm:grid-cols-2">
                     <Field label="Đang học lớp mấy / năm mấy / đã tốt nghiệp?"><input value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className="form-input" placeholder="Lớp 11 / Năm 2 / Đã tốt nghiệp" /></Field>
                     <Field label="Ngành đang học hoặc muốn học"><input value={form.major} onChange={(e) => setForm({ ...form, major: e.target.value })} className="form-input" placeholder="VD: Kinh tế, CNTT..." /></Field>
@@ -208,21 +215,21 @@ export function SessionPurchase({
                 </div>
 
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Mục tiêu đi Pháp</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Mục tiêu đi Pháp</p>
                   <div className="mt-3 grid gap-4 sm:grid-cols-2">
                     <Field label="Muốn đi kỳ nào?"><select value={form.intake} onChange={(e) => setForm({ ...form, intake: e.target.value })} className="form-input"><option value="">Chọn thời gian</option><option>2026</option><option>2027</option><option>2028 trở đi</option><option>Chưa xác định</option></select></Field>
                     <Field label="Muốn học bằng tiếng Pháp hay tiếng Anh?"><select value={form.languageTrack} onChange={(e) => setForm({ ...form, languageTrack: e.target.value })} className="form-input"><option value="">Chọn</option><option>Tiếng Pháp</option><option>Tiếng Anh</option><option>Chưa chắc</option></select></Field>
                     <Field label="Ngành quan tâm *"><select value={form.fieldInterest} onChange={(e) => setForm({ ...form, fieldInterest: e.target.value })} className="form-input"><option value="">Chọn ngành</option><option>AI</option><option>Data</option><option>IT</option><option>Engineering</option><option>Business</option><option>Finance</option><option>Khác</option></select></Field>
                   </div>
                   <div className="mt-4">
-                    <span className="mb-1.5 block text-sm font-medium text-navy-800">Mục tiêu ưu tiên của bạn là gì? *</span>
+                    <span className="mb-1.5 block text-[13px] font-semibold leading-5 text-navy-800">Mục tiêu ưu tiên của bạn là gì? *</span>
                     <span className="mb-2 block text-xs text-slate-500">Có thể chọn nhiều đáp án</span>
                     <CheckboxGroup options={MAIN_GOAL_OPTIONS} values={form.mainGoals} onToggle={(v) => toggleValue("mainGoals", v)} />
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Ngân sách</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Ngân sách</p>
                   <Field label="Ngân sách học phí dự kiến của bạn là bao nhiêu?" className="mt-3">
                     <RadioGroup options={TUITION_BUDGET_OPTIONS} value={form.tuitionBudget} onChange={(v) => setForm({ ...form, tuitionBudget: v })} />
                   </Field>
@@ -232,12 +239,12 @@ export function SessionPurchase({
                 </div>
 
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Câu hỏi chính</p>
-                  <Field label="Bạn đang cần mentor hỗ trợ nhất ở điểm nào? *" className="mt-3"><textarea value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} className="min-h-24 w-full rounded-xl border border-[#D0D5DD] p-3 text-sm outline-none focus:border-blue-600" placeholder="Mô tả ngắn điều bạn đang gặp khó khăn hoặc muốn được hỗ trợ..." /></Field>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Câu hỏi chính</p>
+                  <Field label="Bạn đang cần mentor hỗ trợ nhất ở điểm nào? *" className="mt-3"><textarea value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} className="min-h-24 w-full rounded-[14px] border border-[#D8DEE8] bg-[#FBFCFF] p-3 text-sm text-navy-800 outline-none transition focus:border-blue-600 focus:bg-white focus:shadow-[0_0_0_2px_rgba(36,86,214,.18)]" placeholder="Mô tả ngắn điều bạn đang gặp khó khăn hoặc muốn được hỗ trợ..." /></Field>
                 </div>
 
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Lịch mong muốn</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Lịch mong muốn</p>
                   <Field label="Ngày mong muốn trao đổi với mentor (chọn một hoặc nhiều)" className="mt-3">
                     <CheckboxGroup options={PREFERRED_DAY_OPTIONS} values={form.preferredDays} onToggle={(v) => toggleValue("preferredDays", v)} />
                   </Field>
@@ -356,14 +363,16 @@ export function SessionPurchase({
               </div>
             )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )
+        : null}
     </>
   );
 }
 
 function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
-  return <label className={`block ${className}`}><span className="mb-1.5 block text-sm font-medium text-navy-800">{label}</span>{children}</label>;
+  return <label className={`block ${className}`}><span className="mb-1.5 block text-[13px] font-semibold leading-5 text-navy-800">{label}</span>{children}</label>;
 }
 
 function CheckboxGroup({ options, values, onToggle }: { options: string[]; values: string[]; onToggle: (value: string) => void }) {
@@ -377,7 +386,7 @@ function CheckboxGroup({ options, values, onToggle }: { options: string[]; value
             key={opt}
             onClick={() => onToggle(opt)}
             aria-pressed={active}
-            className={`rounded-full border px-3.5 py-2 text-sm font-medium transition-colors ${active ? "border-blue-600 bg-blue-600 text-white" : "border-[#D0D5DD] bg-white text-navy-800 hover:bg-blue-50"}`}
+            className={`rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors ${active ? "border-blue-600 bg-blue-600 text-white" : "border-[#D8DEE8] bg-white text-navy-800 hover:bg-blue-50"}`}
           >
             {active && <span className="mr-1.5">✓</span>}
             {opt}
@@ -401,7 +410,7 @@ function RadioGroup({ options, value, onChange }: { options: string[]; value: st
             aria-pressed={active}
             role="radio"
             aria-checked={active}
-            className={`rounded-full border px-3.5 py-2 text-sm font-medium transition-colors ${active ? "border-blue-600 bg-blue-600 text-white" : "border-[#D0D5DD] bg-white text-navy-800 hover:bg-blue-50"}`}
+            className={`rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors ${active ? "border-blue-600 bg-blue-600 text-white" : "border-[#D8DEE8] bg-white text-navy-800 hover:bg-blue-50"}`}
           >
             {active && <span className="mr-1.5">●</span>}
             {opt}

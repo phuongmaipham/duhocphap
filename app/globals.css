@@ -31,16 +31,24 @@ body {
 }
 
 .form-input {
-  height: 3rem;
+  height: 2.75rem;
   width: 100%;
-  border-radius: 0.75rem;
-  border: 1px solid #d0d5dd;
-  padding: 0 0.75rem;
+  border-radius: 0.875rem;
+  border: 1px solid #d8dee8;
+  background: #fbfcff;
+  padding: 0 0.875rem;
   font-size: 0.875rem;
+  color: #10264b;
   outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.form-input::placeholder {
+  color: #98a2b3;
 }
 
 .form-input:focus {
   border-color: var(--color-blue-600);
+  background: #ffffff;
   box-shadow: 0 0 0 2px rgba(36, 86, 214, 0.18);
 }

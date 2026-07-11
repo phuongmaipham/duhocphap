@@ -88,6 +88,32 @@ export default function ContactPage() {
               );
             })}
           </div>
+
+          <div className="mx-auto mt-10 flex max-w-4xl flex-col items-center gap-5 rounded-[24px] border border-gold-500/40 bg-[#FFFBF0] p-8 text-center shadow-card md:flex-row md:text-left">
+            <div className="flex-1">
+              <p className="text-xs font-bold uppercase tracking-wide text-[#8A6D2F]">Ưu đãi đăng kí</p>
+              <h3 className="mt-1 font-display text-xl font-semibold text-navy-800">Đăng kí nhận tin — nhận ngay Voucher 200k</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Để lại email để nhận cẩm nang du học Pháp và ưu đãi mới nhất từ AFS.
+              </p>
+            </div>
+            <form
+              className="flex w-full max-w-sm flex-col gap-3 sm:flex-row"
+              action={`mailto:${EMAIL_ADDRESS}`}
+              method="post"
+            >
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder="Email của bạn"
+                className="h-12 flex-1 rounded-[12px] border border-[#D0D5DD] bg-white px-4 text-[15px] outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30"
+              />
+              <button className="h-12 shrink-0 rounded-[12px] bg-gold-500 px-5 font-semibold text-navy-900 shadow-cta transition-colors hover:bg-gold-500/90">
+                Đăng kí nhận tin
+              </button>
+            </form>
+          </div>
         </Section>
       </main>
       <Footer />

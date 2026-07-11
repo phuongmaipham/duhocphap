@@ -95,12 +95,172 @@ export const mainPackages: MainPackage[] = [
   },
 ];
 
-export type AddOn = { name: string; price: string };
+export type AddOn = {
+  slug: string;
+  name: string;
+  price: string;
+  href: string;
+  badge: string;
+  description: string;
+  advisor?: string;
+  items: string[];
+  /** Subset of `items` to visually highlight as new/upgraded vs. the previous tier. */
+  newItems?: string[];
+  bestFor: string;
+  note?: string;
+  duration?: string;
+  cta: string;
+  featured?: boolean;
+  costStamp?: string;
+};
 
 export const addOns: AddOn[] = [
-  { name: "Review CV & Motivation Letter", price: "2.500.000 VNĐ / bộ" },
-  { name: "Buổi định hướng ngành với mentor", price: "900.000 VNĐ" },
-  { name: "Hỗ trợ hồ sơ Campus France + giấy tờ", price: "13.500.000 VNĐ/bộ" },
+  {
+    slug: "danh-gia-lo-trinh-du-hoc-phap",
+    name: "Buổi Đánh Giá Lộ Trình Du Học Pháp 1:1",
+    price: "490.000 VNĐ",
+    href: "/dat-lich",
+    badge: "Đánh giá lộ trình",
+    description: "Buổi đánh giá tổng quan hồ sơ và lộ trình du học Pháp, phù hợp nếu bạn muốn có cái nhìn rõ ràng trước khi đầu tư vào một gói chuyên sâu.",
+    advisor: "Chuyên viên tư vấn AFS, đã được training theo framework của mentor/chuyên gia tại Pháp.",
+    items: [
+      "Phân tích hồ sơ hiện tại",
+      "Xác định ngành/trường phù hợp",
+      "Đánh giá khả năng vào trường công, học bổng, visa",
+      "Xem budget, tiếng Pháp/tiếng Anh, timeline",
+      "Gợi ý lộ trình 3–6–12 tháng",
+    ],
+    bestFor: "Phù hợp với học viên chưa chắc nên bắt đầu từ đâu và muốn có đánh giá tổng quan trước khi chọn gói phù hợp.",
+    note: "Nếu đăng ký gói chính trong 7 ngày thì trừ toàn bộ phí này vào học phí.",
+    duration: "45 phút",
+    cta: "Đặt buổi đánh giá",
+    featured: true,
+  },
+  {
+    slug: "dinh-huong-nganh-voi-mentor",
+    name: "Buổi định hướng ngành & lộ trình du học với mentor",
+    price: "700.000 VNĐ",
+    href: "/tu-van-ho-so#goi-dich-vu",
+    badge: "Định hướng ngành",
+    description:
+      "Dành cho học viên còn phân vân ngành học, lộ trình du học, lựa chọn trường hoặc hướng phát triển nghề nghiệp tại Pháp.",
+    items: [
+      "Trao đổi trước để hiểu background, ngành học, mục tiêu và ngân sách",
+      "60 phút tư vấn 1:1 với mentor",
+      "Phân tích ngành phù hợp: IT, AI, Data, Engineering, Finance, Business",
+      "Gợi ý lộ trình học, kỹ năng và portfolio/project nên chuẩn bị",
+      "Định hướng lựa chọn giữa trường công, trường top, học bổng hoặc phương án an toàn hơn",
+      "Mini report + lộ trình 6 tháng gửi sau buổi tư vấn",
+    ],
+    bestFor: "Phù hợp với học sinh/sinh viên chưa chắc nên chọn ngành nào, trường nào hoặc cần một lộ trình rõ hơn trước khi đầu tư hồ sơ.",
+    duration: "60 phút",
+    cta: "Đặt lịch với mentor",
+  },
+  {
+    slug: "review-cv-motivation-letter",
+    name: "Review CV & Motivation Letter",
+    price: "2.990.000 VNĐ",
+    href: "/tu-van-ho-so#goi-dich-vu",
+    badge: "Review hồ sơ",
+    description:
+      "Dành cho học viên đã có bản nháp CV, Motivation Letter hoặc Portfolio và muốn chuyên gia phân tích kỹ trước khi nộp hồ sơ.",
+    items: [
+      "Chuyên gia xem và phân tích kĩ CV, Motivation Letter, Portfolio, thư giới thiệu trước buổi tư vấn",
+      "Trao đổi qua email 1–2 lượt trước buổi tư vấn để làm rõ mục tiêu và câu hỏi chính",
+      "60 phút tư vấn 1:1",
+      "Gợi ý chỉnh sửa cấu trúc hồ sơ, điểm mạnh/yếu và câu chuyện cá nhân",
+      "Định hướng cách làm CV/ML phù hợp với trường Pháp, học bổng hoặc Campus France",
+      "Mini report tổng hợp nhận xét gửi sau buổi tư vấn",
+    ],
+    bestFor: "Phù hợp với học viên đã biết ngành/trường mục tiêu nhưng muốn hồ sơ thuyết phục và logic hơn.",
+    duration: "60 phút",
+    cta: "Đặt lịch review hồ sơ",
+  },
+];
+
+export const campusFrancePackages: AddOn[] = [
+  {
+    slug: "campus-france-basic",
+    name: "Essential",
+    price: "14.900.000 VNĐ",
+    href: "/goi-campus-france#campus-france-basic",
+    badge: "Gói cơ bản",
+    description:
+      "Dành cho học viên cần chuẩn bị hồ sơ Campus France rõ ràng, luyện phỏng vấn cơ bản và nắm quy trình visa tổng quan sau admission.",
+    items: [
+      "Hướng dẫn chuẩn bị hồ sơ Campus France",
+      "Tài liệu chuẩn bị phỏng vấn Campus France",
+      "1 buổi chuẩn bị phỏng vấn Campus France",
+      "Kiểm tra giấy tờ, timeline và thông tin khai hồ sơ",
+      "Checklist visa sinh viên sau khi có admission",
+      "Hướng dẫn tổng quan quy trình nộp visa",
+    ],
+    bestFor: "Phù hợp với học viên đã tự tin về định hướng trường/ngành và cần hỗ trợ trọng tâm phần Campus France.",
+    note: "Không bao gồm: hỗ trợ visa chi tiết, nhà ở, CAF/CROUS và hỗ trợ 30 ngày đầu tại Pháp.",
+    duration: "Trọn gói hỗ trợ",
+    cta: "Đặt gói Essential",
+  },
+  {
+    slug: "campus-france-plus",
+    name: "Plus",
+    price: "19.900.000 VNĐ",
+    href: "/goi-campus-france#campus-france-plus",
+    badge: "Gói nâng cao",
+    description:
+      "Dành cho học viên muốn được hỗ trợ sát hơn sau admission, đặc biệt ở phần hồ sơ visa sinh viên và lịch hẹn visa/TLS.",
+    items: [
+      "Tất cả quyền lợi trong gói Essential",
+      "Hỗ trợ visa sinh viên chi tiết sau khi có admission",
+      "Kiểm tra checklist giấy tờ visa",
+      "Hướng dẫn điền, rà soát thông tin hồ sơ visa và đặt lịch visa/TLS",
+      "Hỗ trợ xử lý nếu hồ sơ visa bị thiếu, sai hoặc cần bổ sung giấy tờ",
+      "1 buổi rà soát cuối trước khi nộp hồ sơ visa",
+    ],
+    newItems: [
+      "Hỗ trợ visa sinh viên chi tiết sau khi có admission",
+      "Kiểm tra checklist giấy tờ visa",
+      "Hướng dẫn điền, rà soát thông tin hồ sơ visa và đặt lịch visa/TLS",
+      "Hỗ trợ xử lý nếu hồ sơ visa bị thiếu, sai hoặc cần bổ sung giấy tờ",
+      "1 buổi rà soát cuối trước khi nộp hồ sơ visa",
+    ],
+    bestFor: "Phù hợp với học viên muốn được hỗ trợ sát sao phần visa thay vì chỉ hướng dẫn tổng quan.",
+    note: "Không bao gồm: hỗ trợ tìm nhà, CAF/CROUS và hỗ trợ 30 ngày đầu tại Pháp.",
+    duration: "Trọn gói hỗ trợ",
+    cta: "Đặt gói Plus",
+    featured: true,
+  },
+  {
+    slug: "campus-france-arrival-support",
+    name: "Premium",
+    price: "29.900.000 VNĐ",
+    href: "/goi-campus-france#campus-france-arrival-support",
+    badge: "Gói Premium",
+    description:
+      "Dành cho học viên muốn được đồng hành từ Campus France, visa đến các bước ổn định cuộc sống trong tháng đầu tại Pháp.",
+    items: [
+      "Tất cả quyền lợi trong gói Plus",
+      "Hướng dẫn tìm nhà, ký túc xá hoặc studio phù hợp với ngân sách",
+      "Checklist giấy tờ thuê nhà và các điểm cần lưu ý trước khi ký hợp đồng",
+      "Hướng dẫn các bước sau admission: nhà ở, SIM, ngân hàng, bảo hiểm, titre transport",
+      "Hướng dẫn chuẩn bị hồ sơ xin CAF/CROUS hoặc các hỗ trợ chi phí sinh hoạt nếu phù hợp",
+      "Hỗ trợ 30 ngày đầu tại Pháp qua email/WhatsApp",
+      "Tối đa 2 buổi check-in online sau khi học viên sang Pháp",
+      "Checklist cá nhân hóa cho các thủ tục cần hoàn thành trong tháng đầu tiên",
+    ],
+    newItems: [
+      "Hướng dẫn tìm nhà, ký túc xá hoặc studio phù hợp với ngân sách",
+      "Checklist giấy tờ thuê nhà và các điểm cần lưu ý trước khi ký hợp đồng",
+      "Hướng dẫn các bước sau admission: nhà ở, SIM, ngân hàng, bảo hiểm, titre transport",
+      "Hướng dẫn chuẩn bị hồ sơ xin CAF/CROUS hoặc các hỗ trợ chi phí sinh hoạt nếu phù hợp",
+      "Hỗ trợ 30 ngày đầu tại Pháp qua email/WhatsApp",
+      "Tối đa 2 buổi check-in online sau khi học viên sang Pháp",
+      "Checklist cá nhân hóa cho các thủ tục cần hoàn thành trong tháng đầu tiên",
+    ],
+    bestFor: "Phù hợp với học viên đã có định hướng trường/ngành nhưng cần người đồng hành đến khi ổn định cuộc sống tại Pháp.",
+    duration: "Trọn gói hỗ trợ",
+    cta: "Đặt gói Premium",
+    costStamp: "Giúp tối ưu chi phí từ 1.000–3.000 EUR/năm",
+  },
 ];
 
 export type PitchData = {

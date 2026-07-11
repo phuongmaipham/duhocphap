@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Button, Section } from "@/components/ui";
@@ -244,12 +245,15 @@ export function PackageCard({ pkg }: { pkg: MainPackage }) {
             <span className="font-semibold text-navy-800">{pkg.pricePost}</span>
           </div>
           <p className="mt-2 text-[11px] leading-4 text-slate-400">
-            Administrative fee chỉ thanh toán sau khi học viên được nhận admission/học bổng.
+            Administrative fee chỉ thanh toán sau khi học viên được nhận admission.
           </p>
         </div>
 
         <p className="mt-3 text-center text-[11px] leading-4 text-slate-500">
           <span className="font-bold uppercase tracking-[0.1em] text-navy-800">Chương trình 24 tháng</span> · 4 học kỳ đồng hành từ định hướng hồ sơ đến sau admission
+        </p>
+        <p className="mt-2 text-center text-[10.5px] leading-4 text-slate-400">
+          Để đảm bảo tính độc quyền và sự riêng tư cho các mentor, chúng tôi chỉ cung cấp thông tin liên hệ của mentor trực tiếp cho học viên đã đăng ký.
         </p>
 
         <Button href={pkg.href} variant={pkg.featured ? "primary" : "secondary"} className="mt-4 w-full">
@@ -260,13 +264,87 @@ export function PackageCard({ pkg }: { pkg: MainPackage }) {
   );
 }
 
-/* Homepage: compact add-on service card. */
-export function AddOnCard({ addon }: { addon: AddOn }) {
+/* Full detail add-on card: badge, pitch, includes, best-for and a working booking button. */
+export function AddOnSessionCard({ addon }: { addon: AddOn }) {
+  const upgradeLabel = addon.name.toLowerCase().includes("premium") ? "Premium" : addon.name.toLowerCase().includes("plus") ? "Plus" : "Mới";
+
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-5 shadow-card">
-      <p className="font-semibold leading-6 text-navy-800">{addon.name}</p>
-      <p className="mt-3 text-sm font-medium text-blue-600">{addon.price}</p>
-    </div>
+    <article
+      id={addon.slug}
+      className={`relative flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden rounded-[20px] border bg-white p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover md:p-7 ${
+        addon.featured ? "border-blue-300 ring-1 ring-blue-100 hover:border-blue-400" : "border-paper-200 hover:border-blue-200"
+      }`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <span className={`self-start rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide ${addon.featured ? "bg-blue-600 text-white" : "bg-blue-50 text-blue-600"}`}>
+          {addon.badge}
+        </span>
+        {addon.costStamp && (
+          <div className="max-w-[150px] shrink-0 -rotate-2 rounded-xl border-2 border-dashed border-blue-400 bg-blue-50 px-2.5 py-1.5 text-center shadow-sm">
+            <p className="text-[10px] font-bold leading-4 text-blue-700">{addon.costStamp}</p>
+          </div>
+        )}
+      </div>
+      <h3 className="mt-4 break-words font-display text-xl font-semibold leading-7 text-navy-800">{addon.name}</h3>
+      <p className="mt-1.5 font-display text-2xl font-bold text-navy-800">{addon.price}</p>
+      <p className="mt-3 break-words text-sm leading-6 text-slate-600">{addon.description}</p>
+      {addon.advisor && (
+        <p className="mt-3 rounded-xl bg-blue-50 p-3 text-[13px] leading-6 text-slate-600">
+          <strong className="text-navy-800">Người phụ trách:</strong> {addon.advisor}
+        </p>
+      )}
+
+      <div className="mt-5 flex-1 border-t border-paper-200 pt-4">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Bao gồm</p>
+        <ul className="mt-2.5 space-y-2">
+          {addon.items.map((item) => {
+            const isNew = addon.newItems?.includes(item);
+            return (
+              <li
+                key={item}
+                className={`flex gap-2 rounded-lg text-[13.5px] leading-6 ${
+                  isNew ? "-mx-2 bg-[#FFF8E8] px-2 py-1.5 font-medium text-[#8A6D2F]" : "text-slate-600"
+                }`}
+              >
+                <svg className={`mt-1 h-3.5 w-3.5 shrink-0 ${isNew ? "text-gold-500" : "text-blue-600"}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>
+                  {item}
+                  {isNew && <span className="ml-1.5 rounded-full bg-gold-500 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-navy-900">{upgradeLabel}</span>}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="mt-auto flex flex-col gap-4 pt-5">
+        <div className="min-h-[132px] rounded-xl bg-paper-50 p-3.5">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-[#8A6D2F]">Phù hợp với</p>
+          <p className="mt-1 text-[13px] leading-6 text-slate-600">{addon.bestFor}</p>
+        </div>
+
+        {addon.note ? (
+          <p className="min-h-[48px] text-xs italic leading-5 text-slate-400">{addon.note}</p>
+        ) : (
+          <div className="hidden min-h-[48px] lg:block" aria-hidden="true" />
+        )}
+
+        <SessionPurchase
+          name={addon.name}
+          price={addon.price}
+          duration={addon.duration ?? ""}
+          label={addon.cta}
+          featured={addon.featured}
+          className={`h-12 w-full rounded-xl px-5 text-[15px] font-semibold transition-colors ${
+            addon.featured ? "bg-blue-600 text-white shadow-cta hover:bg-blue-500" : "border-[1.5px] border-navy-800 bg-white text-navy-800 hover:bg-blue-50"
+          }`}
+          preliminary
+          requirePayment
+        />
+      </div>
+    </article>
   );
 }
 
@@ -432,6 +510,9 @@ function ApplyPhapHero({ data }: { data: PitchData }) {
                 <span className="text-base font-bold text-navy-800">{data.pricing.post}</span>
               </div>
               <p className="mt-3 text-xs leading-5 text-slate-400">{data.pricing.note}</p>
+              <p className="mt-2 text-[10.5px] leading-4 text-slate-400">
+                Để đảm bảo tính độc quyền và sự riêng tư cho các mentor, chúng tôi chỉ cung cấp thông tin liên hệ của mentor trực tiếp cho học viên đã đăng ký.
+              </p>
             </div>
 
             {data.pricing.award && (
@@ -547,6 +628,9 @@ function EliteHero({ data }: { data: PitchData }) {
                 <span className="text-base font-bold text-navy-800">{data.pricing.post}</span>
               </div>
               <p className="mt-2 text-xs leading-5 text-slate-400">{data.pricing.note}</p>
+              <p className="mt-1.5 text-[10.5px] leading-4 text-slate-400">
+                Để đảm bảo tính độc quyền và sự riêng tư cho các mentor, chúng tôi chỉ cung cấp thông tin liên hệ của mentor trực tiếp cho học viên đã đăng ký.
+              </p>
             </div>
 
             <div className="mt-4 flex gap-2 rounded-xl border border-[#E9C981] bg-[#FFF8E8] px-3.5 py-2.5 text-xs font-semibold leading-5 text-navy-800">

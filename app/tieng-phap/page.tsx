@@ -206,7 +206,10 @@ export default function FrenchPage() {
                 </div>
                 <div className="mt-5 rounded-xl bg-blue-50 p-4"><p className="text-xs font-bold uppercase text-blue-600">Học phí</p>{typeof course.price === "string" ? <p className="mt-1 font-semibold leading-6 text-navy-800">{course.price}</p> : <p className="mt-1 leading-6"><span className="text-slate-400 line-through">{course.price.original}</span> <span className="text-lg font-bold text-navy-800">{course.price.sale}</span></p>}</div>
                 <div className="flex-1" />
-                <Button href="/dat-lich" variant={course.featured ? "primary" : "secondary"} className="mt-5 w-full">{course.cta}</Button>
+                <p className="mt-3 text-[10.5px] leading-4 text-slate-400">
+                  Để đảm bảo tính độc quyền và sự riêng tư cho các mentor, chúng tôi chỉ cung cấp thông tin liên hệ của mentor trực tiếp cho học viên đã đăng ký.
+                </p>
+                <Button href="/dat-lich" variant={course.featured ? "primary" : "secondary"} className="mt-4 w-full">{course.cta}</Button>
                 {course.note && <p className="mt-2 text-center text-xs leading-5 text-slate-400">{course.note}</p>}
               </article>
             ))}

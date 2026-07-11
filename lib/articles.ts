@@ -41,14 +41,14 @@ export const articles: Article[] = [
     category: "Chọn ngành & trường",
     title: "Du học Pháp không chỉ là tấm bằng — đó là một chiến lược dài hạn",
     subtitle:
-      "Phỏng vấn mentor Anne-Marie Phuong Bouvard (Avenir France Scholar) về cách chọn ngành, xây hồ sơ và chuẩn bị sự nghiệp lâu dài tại Pháp — không chỉ để đậu trường.",
-    seoTitle: "Phỏng vấn mentor Anne-Marie Phuong Bouvard — Chiến lược du học Pháp (2026)",
+      "Phỏng vấn mentor Anne-Marie (Avenir France Scholar) về cách chọn ngành, xây hồ sơ và chuẩn bị sự nghiệp lâu dài tại Pháp — không chỉ để đậu trường.",
+    seoTitle: "Phỏng vấn mentor Anne-Marie — Chiến lược du học Pháp (2026)",
     description:
-      "Mentor Anne-Marie Phuong Bouvard (Avenir France Scholar) chia sẻ vì sao du học Pháp nên được nhìn như một chiến lược dài hạn: chọn ngành, xây hồ sơ, chuẩn bị nghề nghiệp và cơ hội ở lại Pháp sau tốt nghiệp.",
+      "Mentor Anne-Marie (Avenir France Scholar) chia sẻ vì sao du học Pháp nên được nhìn như một chiến lược dài hạn: chọn ngành, xây hồ sơ, chuẩn bị nghề nghiệp và cơ hội ở lại Pháp sau tốt nghiệp.",
     readMinutes: 10,
     updated: "2026-07",
     image: "/images/anne-marie-phuong-bouvard.jpg",
-    author: { name: "Anne-Marie Phuong Bouvard", role: "Mentor, Avenir France Scholar · Alumna Télécom ParisTech" },
+    author: { name: "Anne-Marie", role: "Mentor, Avenir France Scholar · Alumni Paris Saclay" },
     highlights: [
       { label: "Vì sao du học Pháp nên là một chiến lược dài hạn, không chỉ một tấm bằng", href: "#chien-luoc-dai-han" },
       { label: "Cơ hội ở lại làm việc và định cư tại Pháp sau tốt nghiệp", href: "#co-hoi-o-lai-phap" },
@@ -68,25 +68,37 @@ export const articles: Article[] = [
     blocks: [
       {
         type: "p",
-        text: "Anne-Marie Phuong Bouvard là mentor đồng hành cùng Avenir France Scholar, từng học Master về Big Data & Data Science tại Télécom ParisTech / Université Paris-Saclay và có nhiều năm kinh nghiệm làm việc trong lĩnh vực công nghệ, dữ liệu, ngân hàng và năng lượng tại Paris và Geneva. Trong buổi phỏng vấn dưới đây, chị chia sẻ vì sao du học Pháp nên được nhìn như một chiến lược dài hạn, không chỉ là một tấm bằng.",
+        text: "Anne-Marie là mentor đồng hành cùng Avenir France Scholar, từng học Master về Big Data & Data Science tại Paris Saclay và có nhiều năm kinh nghiệm làm việc trong lĩnh vực công nghệ, dữ liệu, ngân hàng và năng lượng tại Paris và Geneva. Trong buổi phỏng vấn dưới đây, chị chia sẻ vì sao du học Pháp nên được nhìn như một chiến lược dài hạn, không chỉ là một tấm bằng.",
       },
       { type: "h2", text: "Chào Anne-Marie, chị có thể giới thiệu ngắn gọn về bản thân không?" },
       {
         type: "p",
-        text: "Mình là Anne-Marie Phuong Bouvard. Mình từng học kỹ thuật tại châu Á, sau đó sang Pháp học Master về Big Data & Data Science tại Télécom ParisTech / Université Paris-Saclay. Sau khi tốt nghiệp, mình làm việc trong lĩnh vực công nghệ, dữ liệu, ngân hàng và năng lượng tại Paris và Geneva.",
+        text: "Mình là Anne-Marie. Mình từng học ngành CNTT tại Université Paris-Saclay. Sau khi tốt nghiệp, mình làm việc trong lĩnh vực công nghệ, dữ liệu, ngân hàng và năng lượng tại Paris.",
+      },
+      {
+        type: "p",
+        text: "Mình cũng đã trải qua hành trình hội nhập nghề nghiệp và nhập quốc tịch Pháp sau thời gian học tập, làm việc tại Pháp — vì vậy mình hiểu du học Pháp không chỉ là một tấm bằng, mà có thể là nền tảng cho một lộ trình dài hạn tại châu Âu.",
       },
       {
         type: "p",
         text: "Hành trình của mình bắt đầu giống rất nhiều bạn sinh viên Việt Nam: có mong muốn đi du học, muốn phát triển sự nghiệp quốc tế, nhưng chưa biết nên chọn ngành nào, chuẩn bị hồ sơ ra sao, và làm thế nào để biến việc du học thành một bước đi dài hạn cho tương lai.",
       },
-      { type: "h2", text: "Điều gì khiến chị muốn xây dựng Avenir France Scholar?", id: "chien-luoc-dai-han" },
+      { type: "h2", text: "Điều gì khiến chị muốn đồng hành cùng Avenir France Scholar?", id: "chien-luoc-dai-han" },
       {
         type: "p",
-        text: "Mình nhận ra rằng nhiều bạn Việt Nam không thiếu năng lực, nhưng lại thiếu định hướng chiến lược. Rất nhiều bạn chỉ nghĩ đến việc “đậu trường”, trong khi du học Pháp nên được nhìn như một kế hoạch dài hơn: chọn ngành phù hợp, học tập nghiêm túc, xây dựng kỹ năng, tìm việc sau tốt nghiệp, ổn định cuộc sống và nếu đủ điều kiện thì có thể tiến tới định cư hoặc xin quốc tịch trong tương lai.",
+        text: "Mình nghĩ vì mình hiểu cảm giác của một bạn sinh viên Việt Nam khi đứng trước quyết định du học: có rất nhiều thông tin, rất nhiều lựa chọn, nhưng không phải lúc nào cũng biết đâu là hướng phù hợp với mình.",
       },
       {
         type: "p",
-        text: "Avenir France Scholar được xây dựng để giúp học viên không chỉ làm hồ sơ du học, mà còn hiểu rõ con đường mình đang chọn: học gì, vì sao học, sau khi tốt nghiệp có thể làm gì, và lựa chọn đó có phù hợp với mục tiêu lâu dài tại Pháp hoặc châu Âu hay không.",
+        text: "Khi nhìn lại hành trình của mình trong việc học và làm việc với khối ngành kĩ thuật, mình nhận ra rằng du học không chỉ là chuyện “đậu một trường”. Paris Saclay hiện cũng có các track liên quan đến Data Science & AI, kết hợp computer science, mathematics, statistics và statistical learning, nên cách một bạn kể câu chuyện ngành học và định hướng nghề nghiệp rất quan trọng khi chuẩn bị hồ sơ.",
+      },
+      {
+        type: "p",
+        text: "Điều mình muốn làm cùng Avenir France Scholar là giúp các bạn nhìn việc du học Pháp như một chiến lược dài hạn: chọn ngành có lý do, chọn trường có logic, viết hồ sơ có câu chuyện, và chuẩn bị Campus France theo chính parcours của mình — chứ không chỉ học thuộc vài câu trả lời mẫu.",
+      },
+      {
+        type: "p",
+        text: "Mình không nghĩ mentor nên “làm thay” hồ sơ cho học viên. Vai trò của mentor là giúp các bạn hiểu rõ hơn mình là ai, mình muốn đi đâu, và làm sao để trình bày điều đó một cách thuyết phục với trường, học bổng hoặc Campus France.",
       },
       { type: "h2", text: "Vì sao Pháp là một lựa chọn đáng cân nhắc cho sinh viên Việt Nam?", id: "co-hoi-o-lai-phap" },
       {
